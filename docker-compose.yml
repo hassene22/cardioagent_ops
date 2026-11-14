@@ -1,0 +1,221 @@
+services:
+  # =====================================================================
+  # Service 1: Unified Sovereign LLM Server (Ollama Multi-Model Host)
+  # =====================================================================
+  llm-server:
+    build:
+      context: .
+      dockerfile: docker/llm_server/Dockerfile
+    container_name: cardio_llm_server
+    ports:
+      - "11434:11434"
+    volumes:
+      - shared_llm_volume:/root/.ollama
+      - ./mlruns:/mlruns:ro
+    environment:
+      - LLM_ROLE=Unified 3-LLM Server
+    networks:
+      - cardio-network
+
+  # =====================================================================
+  # 3-LLM Dedicated Microservice Personas Sharing the Same Volume
+  # =====================================================================
+  # LLM Persona 1: Analyste PCG (Acoustic and Murmur Interpreter)
+  llm-analyst:
+    build:
+      context: .
+      dockerfile: docker/llm_server/Dockerfile
+    container_name: cardio_llm_analyst
+    ports:
+      - "11435:11434"
+    volumes:
+      - shared_llm_volume:/root/.ollama
+      - ./mlruns:/mlruns:ro
+    environment:
+      - LLM_ROLE=Analyste PCG
+    networks:
+      - cardio-network
+    depends_on:
+      - llm-server
+
+  # LLM Persona 2: Cardiologue RAG (ESC Clinical Guidelines Specialist)
+  llm-cardiologist:
+    build:
+      context: .
+      dockerfile: docker/llm_server/Dockerfile
+    container_name: cardio_llm_cardiologist
+    ports:
+      - "11436:11434"
+    volumes:
+      - shared_llm_volume:/root/.ollama
+      - ./mlruns:/mlruns:ro
+    environment:
+      - LLM_ROLE=Cardiologue RAG
+    networks:
+      - cardio-network
+    depends_on:
+      - llm-server
+
+  # LLM Persona 3: Auditeur Médical (Safety Guardrail & Consensus Verification)
+  llm-auditor:
+    build:
+      context: .
+      dockerfile: docker/llm_server/Dockerfile
+    container_name: cardio_llm_auditor
+    ports:
+      - "11437:11434"
+    volumes:
+      - shared_llm_volume:/root/.ollama
+      - ./mlruns:/mlruns:ro
+    environment:
+      - LLM_ROLE=Auditeur Medical
+    networks:
+      - cardio-network
+    depends_on:
+      - llm-server
+
+  # =====================================================================
+  # Service 2: Vector Database for ESC Guidelines (Qdrant)
+  # =====================================================================
+  vector-db:
+    image: qdrant/qdrant:v1.7.4
+    container_name: cardio_vector_db
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    networks:
+      - cardio-network
+
+  # =====================================================================
+  # Service 3: Audio Preprocessing & MLOps Inference Engine (ONNX Runtime)
+  # =====================================================================
+  audio-engine:
+    build:
+      context: .
+      dockerfile: docker/audio_engine/Dockerfile
+    container_name: cardio_audio_engine
+    ports:
+      - "8001:8001"
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow-server:5000
+      - ONNX_MODEL_PATH=/app/audio_engine/models/cardio_model.onnx
+      - MLRUNS_DIR=/mlruns
+    volumes:
+      - ./audio_engine:/app/audio_engine
+      - ./models:/app/models:ro
+      - ./mlruns:/mlruns
+    networks:
+      - cardio-network
+    depends_on:
+      - mlflow-server
+
+  # =====================================================================
+  # Service 4: Multi-Agent Orchestrator (LangGraph & 3-LLM Consensus)
+  # Reads MLflow Traceability from /mlruns for LLM Decision Grounding
+  # =====================================================================
+  agent-orchestrator:
+    build:
+      context: .
+      dockerfile: docker/agent_orchestrator/Dockerfile
+    container_name: cardio_agent_orchestrator
+    ports:
+      - "8002:8002"
+    environment:
+      - OLLAMA_HOST=http://llm-server:11434
+      - OLLAMA_ANALYST_HOST=http://llm-analyst:11434
+      - OLLAMA_CARDIOLOGIST_HOST=http://llm-cardiologist:11434
+      - OLLAMA_AUDITOR_HOST=http://llm-auditor:11434
+      - QDRANT_HOST=vector-db
+      - AUDIO_ENGINE_HOST=http://audio-engine:8001
+      - MLFLOW_TRACKING_URI=http://mlflow-server:5000
+      - MLRUNS_DIR=/mlruns
+    volumes:
+      - ./agents:/app/agents
+      - ./rag_engine:/app/rag_engine
+      - ./models:/app/models:ro
+      - ./mlruns:/mlruns:ro
+    networks:
+      - cardio-network
+    depends_on:
+      - llm-server
+      - vector-db
+      - audio-engine
+      - mlflow-server
+
+  # =====================================================================
+  # Service 5: API Gateway (FastAPI / Uvicorn)
+  # =====================================================================
+  api-gateway:
+    build:
+      context: .
+      dockerfile: docker/api_gateway/Dockerfile
+    container_name: cardio_api_gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - ORCHESTRATOR_URL=http://agent-orchestrator:8002
+      - AUDIO_ENGINE_URL=http://audio-engine:8001
+    volumes:
+      - ./api:/app/api
+      - ./models:/app/models:ro
+      - ./uploads:/app/uploads
+    networks:
+      - cardio-network
+    depends_on:
+      - agent-orchestrator
+
+  # =====================================================================
+  # Service 6: MLflow Governance, Model Tracking & Artifacts Registry
+  # Persists all traceability runs, metrics & ONNX artifacts to ./mlruns
+  # =====================================================================
+  mlflow-server:
+    image: cardioagent-ops-complete-audio-engine:latest
+    container_name: cardio_mlflow_server
+    ports:
+      - "5000:5000"
+    command: mlflow server --backend-store-uri sqlite:////mlruns/mlflow.db --default-artifact-root /mlruns --host 0.0.0.0 --port 5000
+    volumes:
+      - ./mlruns:/mlruns
+    networks:
+      - cardio-network
+
+  # =====================================================================
+  # Service 7: Interactive Cardio-Acoustic Web Studio & Clinical UI
+  # Visual Mel-Spectrogram, Audio Player, Guardrail Checks & 3-LLM Chat
+  # =====================================================================
+  userinterface:
+    image: hassene22/cardioagent-ops-userinterface:latest
+    container_name: cardio_userinterface
+    ports:
+      - "8501:8501"
+    environment:
+      - API_GATEWAY_URL=http://api-gateway:8000
+      - AUDIO_ENGINE_URL=http://audio-engine:8001
+      - ORCHESTRATOR_URL=http://agent-orchestrator:8002
+      - MLFLOW_TRACKING_URI=http://mlflow-server:5000
+      - OLLAMA_URL=http://llm-server:11434
+      - LLM_PROVIDER=local
+      - LLM_MODEL=cardio-llm
+    volumes:
+      - ./userinterface:/app/userinterface
+      - ./data:/data:ro
+      - ./models:/models:ro
+    networks:
+      - cardio-network
+    depends_on:
+      - api-gateway
+      - audio-engine
+      - agent-orchestrator
+      - mlflow-server
+
+networks:
+  cardio-network:
+    driver: bridge
+
+volumes:
+  # Shared volume hosting the 3 LLM models, weights, and caches
+  shared_llm_volume:
+    name: cardio_shared_llm_volume
+  qdrant_storage:
+    name: cardio_qdrant_storage

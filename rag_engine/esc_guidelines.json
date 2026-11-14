@@ -1,0 +1,18 @@
+[
+  {
+    "id": "esc-as-01",
+    "title": "Aortic Stenosis - Auscultatory and Diagnostic Standards",
+    "category": "Aortic Stenosis",
+    "class": "Class I",
+    "level": "Level B",
+    "recommendation": "Crescendo-decrescendo systolic ejection murmur at 2nd right ICS radiating to carotids. Mandatory TTE Doppler for transvalvular gradient assessment."
+  },
+  {
+    "id": "esc-mr-01",
+    "title": "Mitral Regurgitation - Holosystolic Murmur Evaluation",
+    "category": "Mitral Regurgitation",
+    "class": "Class I",
+    "level": "Level B",
+    "recommendation": "Holosystolic murmur loudest at apex radiating to axilla. Mandatory TTE for EROA >= 40mm2 and LVESD >= 40mm surgical repair thresholds."
+  }
+]

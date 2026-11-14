@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Pytest / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# MLflow
+mlruns/
+mlflow.db
+
+# Audio / Models / Uploads
+uploads/
+models/
+data/
+*.wav
+*.onnx
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
