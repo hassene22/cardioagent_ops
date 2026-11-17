@@ -135,6 +135,7 @@ services:
       - ./rag_engine:/app/rag_engine
       - ./models:/app/models:ro
       - ./mlruns:/mlruns:ro
+      - ./data:/data:ro
     networks:
       - cardio-network
     depends_on:
@@ -158,6 +159,7 @@ services:
       - AUDIO_ENGINE_URL=http://audio-engine:8001
     volumes:
       - ./api:/app/api
+      - ./agents:/app/agents:ro
       - ./models:/app/models:ro
       - ./uploads:/app/uploads
     networks:
@@ -201,6 +203,7 @@ services:
       - ./userinterface:/app/userinterface
       - ./data:/data:ro
       - ./models:/models:ro
+      - ./agents:/app/agents:ro
     networks:
       - cardio-network
     depends_on:

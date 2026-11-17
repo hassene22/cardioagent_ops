@@ -157,7 +157,7 @@ class ModelPredictRequest(BaseModel):
 def list_notebook_models():
     """
     Retourne le catalogue de tous les modèles exportés depuis les notebooks
-    (TP3 SVM, tp5 ANN, TP7 CNN Keras/ONNX, Transformer AST) pour interaction directe LLM
+    (TP3 SVM, TP4 Decision Tree, TP7 CNN Keras/ONNX, Transformer AST) pour interaction directe LLM
     """
     return {
         "status": "success",

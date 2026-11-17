@@ -35,6 +35,7 @@ app.add_middleware(
 class OrchestrationRequest(BaseModel):
     user_prompt: str = "Analyser ce tracé PCG pour suspicion de rétrécissement aortique."
     audio_path: str = "sample.wav"
+    notebook_models: Optional[Dict[str, Any]] = None
 
 @app.get("/")
 def root():
@@ -74,7 +75,7 @@ async def run_orchestration(req: OrchestrationRequest):
             "rag_citations": [],
             "ollama_responses": [],
             "mlflow_traceability": {},
-            "notebook_models": {},
+            "notebook_models": req.notebook_models or {},
             "final_report": {}
         }
         result = app_graph.invoke(initial_state)

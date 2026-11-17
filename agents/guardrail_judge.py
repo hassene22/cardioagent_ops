@@ -59,8 +59,9 @@ CARDIOLOGY_DOMAIN_PATTERNS = [
     r"\b(arythm\w*|extrasystol\w*|tachycard\w*|bradycard\w*|fibrillation|bpm|pouls|pulse|rythme)\b",
     r"\b(esc|guideline\w*|directive\w*|tte|doppler|[ée]cho\w*|echo\w*|st[ée]thoscope|stethoscope|thorac\w*|thorax)\b",
     r"\b(audio|sonore|spectrogram\w*|signal|fr[ée]quence|hz|snr|enregistrement|[ée]chantill\w*)\b",
-    r"\b(patient\w*|clinique\w*|diagnostic\w*|m[ée]dical\w*|patholog\w*|maladie|sympt[ôo]m\w*|examen|sant[ée]|trac[ée])\b",
-    r"\b(analys\w*|d[ée]tect\w*|classifi\w*|[ée]valu\w*|interpr[ée]t\w*)\b"
+    r"\b(patient\w*|clinique\w*|diagnostic\w*|m[ée]dical\w*|m[ée]decin\w*|doctor\w*|praticien\w*|patholog\w*|maladie|sympt[ôo]m\w*|examen|sant[ée]|trac[ée])\b",
+    r"\b(analys\w*|d[ée]tect\w*|classifi\w*|[ée]valu\w*|interpr[ée]t\w*|r[ée]sum\w*|synth[èe]s\w*|bilan\w*|conclu\w*|point\w*|avis)\b",
+    r"\b(traitement\w*|th[ée]rapeut\w*|m[ée]dicament\w*|chirurgi\w*|tavi\w*|savr\w*|sport\w*|effort\w*|marathon\w*|aptitude\w*)\b"
 ]
 
 class GuardrailJudge:

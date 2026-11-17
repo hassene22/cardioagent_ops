@@ -48,6 +48,34 @@
       background: #334155;
     }
 
+    /* Dedicated High-Contrast Smooth Scrollbar for LLM Findings & Responses */
+    .custom-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: #0284c7 rgba(15, 23, 42, 0.85);
+      scroll-behavior: smooth;
+      overscroll-behavior: contain;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 8px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #0284c7;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+
     .pulse-glow {
       animation: pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
@@ -281,16 +309,16 @@
         <!-- 3 LLMs Personas Badges -->
         <div class="hidden sm:flex items-center gap-2">
           <span
-            class="text-[11px] px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-500/30 flex items-center gap-1.5">
-            <i class="fa-solid fa-stethoscope"></i> 1. Analyste PCG
+            class="text-[11px] px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-500/30 flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-waveform-lines"></i> 1. AudioAgent
           </span>
           <span
-            class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
-            <i class="fa-solid fa-heart-pulse"></i> 2. Cardiologue RAG
+            class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-book-medical"></i> 2. KnowledgeRAG-Agent
           </span>
           <span
-            class="text-[11px] px-2.5 py-1 rounded-lg bg-purple-500/10 text-purple-300 border border-purple-500/30 flex items-center gap-1.5">
-            <i class="fa-solid fa-scale-balanced"></i> 3. Auditeur Médical
+            class="text-[11px] px-2.5 py-1 rounded-lg bg-purple-500/10 text-purple-300 border border-purple-500/30 flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-brain"></i> 3. ReasoningLLM-Agent
           </span>
         </div>
       </div>
@@ -299,7 +327,7 @@
       <div class="flex flex-col gap-3">
         <div class="relative">
           <textarea id="prompt-input" rows="3"
-            placeholder="Écrivez votre prompt pour les 3 LLMs (ex: Analyser ce tracé PCG pour suspicion de rétrécissement aortique et corréler avec les recommandations ESC)..."
+            placeholder="Écrivez votre prompt pour les 3 LLMs (AudioAgent, KnowledgeRAG-Agent, ReasoningLLM-Agent)..."
             class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition shadow-inner resize-y"></textarea>
         </div>
 
@@ -477,7 +505,7 @@
     <!-- SECTION 4 (BOTTOM): ARTEFACTS & RÉSULTATS DU PIPELINE (ON APPROVAL) -->
     <!-- =================================================================== -->
     <section id="artifacts-section"
-      class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl relative overflow-hidden transition-all duration-300">
+      class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl relative transition-all duration-300">
       <!-- Section Number Badge -->
       <div class="flex items-center justify-between mb-6 pb-3 border-b border-slate-800/80">
         <div class="flex items-center gap-3">
@@ -674,17 +702,17 @@
                   Artefact 3 : Délibération Multi-Modèles Notebooks (Données Réelles)
                 </h3>
                 <p class="text-[11px] text-slate-400">Validation croisée des modèles exportés depuis TP3.ipynb,
-                  tp5.ipynb, TP7.ipynb et AST</p>
+                  tp4.ipynb, TP7.ipynb et AST</p>
               </div>
             </div>
             <span id="notebook-ensemble-agreement"
               class="text-xs px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">
-              3/3 modèles concordants
+              4/4 modèles concordants
             </span>
           </div>
 
           <!-- 4 Notebook Model Cards Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="notebook-models-grid">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="notebook-models-grid">
             <!-- TP3 SVM -->
             <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
               <div>
@@ -703,21 +731,21 @@
               </div>
             </div>
 
-            <!-- TP5 ANN -->
+            <!-- TP4 Decision Tree -->
             <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-xs font-bold text-indigo-400">tp5 ANN MLP (ONNX)</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">tp5.ipynb</span>
+                  <span class="text-xs font-bold text-emerald-400">TP4 Decision Tree</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">tp4.ipynb</span>
                 </div>
-                <div class="text-[11px] text-slate-400">MLPClassifier (128, 64)</div>
-                <div class="mt-2 text-sm font-bold text-rose-300 flex items-center gap-1.5" id="nb-tp5-class">
+                <div class="text-[11px] text-slate-400">Pipeline DecisionTree (Gini)</div>
+                <div class="mt-2 text-sm font-bold text-rose-300 flex items-center gap-1.5" id="nb-tp4-class">
                   <i class="fa-solid fa-heart-crack text-rose-400 text-xs"></i> Abnormal (Murmure)
                 </div>
               </div>
               <div class="mt-3 pt-2 border-t border-slate-800 flex justify-between text-[11px] text-slate-400">
                 <span>Confiance :</span>
-                <strong id="nb-tp5-conf" class="text-white">78.0 %</strong>
+                <strong id="nb-tp4-conf" class="text-white">66.7 %</strong>
               </div>
             </div>
 
@@ -779,99 +807,140 @@
                 <h3 class="text-sm font-bold text-white flex items-center gap-2">
                   Artefact 4 : Délibérations des 3 LLMs & Consensus Clinique
                 </h3>
-                <p class="text-[11px] text-slate-400">Collège souverain d'agents Ollama (Analyste PCG, Cardiologue RAG,
-                  Auditeur Médical)</p>
+                <p class="text-[11px] text-slate-400">Architecture LangGraph connectée (AudioAgent &rarr; KnowledgeRAG-Agent &rarr; ReasoningLLM-Agent)</p>
               </div>
             </div>
-            <span
-              class="text-xs px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold flex items-center gap-1.5">
-              <i class="fa-solid fa-check-double"></i> Pydantic Schema Validated
-            </span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openDeliberationsModal()"
+                class="text-xs px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 hover:bg-indigo-500/30 transition font-semibold flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-expand"></i> Vue Élargie & Défilement
+              </button>
+              <span
+                class="text-xs px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold flex items-center gap-1.5">
+                <i class="fa-solid fa-check-double"></i> Pydantic Schema Validated
+              </span>
+            </div>
           </div>
 
           <!-- 3 LLMs Deliberations 3-Column Layout -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <!-- LLM 1: PCG Analyst -->
-            <div class="p-4 rounded-xl bg-slate-900 border border-sky-500/30 flex flex-col justify-between">
+            <!-- LLM 1: AudioAgent -->
+            <div class="p-4 rounded-xl bg-slate-900 border border-sky-500/30 flex flex-col justify-between shadow-lg">
               <div>
                 <div class="flex items-center justify-between mb-2">
                   <div class="flex items-center gap-2">
                     <span
                       class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs">
-                      <i class="fa-solid fa-stethoscope"></i>
+                      <i class="fa-solid fa-waveform-lines"></i>
                     </span>
-                    <span class="text-xs font-bold text-white">LLM 1 : Analyste PCG</span>
+                    <span class="text-xs font-bold text-white">1. AudioAgent</span>
                   </div>
-                  <span
-                    class="text-[10px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">Ollama</span>
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="text-[10px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">Audio Engine</span>
+                    <button type="button" onclick="copyAgentResponse('llm1-findings', 'AudioAgent')" title="Copier la réponse"
+                      class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-sky-300 transition cursor-pointer border border-slate-700">
+                      <i class="fa-regular fa-copy"></i>
+                    </button>
+                  </div>
                 </div>
-                <div class="text-[11px] text-slate-400 mb-2 font-mono">Modèle: Transformer_CNN_AST</div>
-                <p id="llm1-findings"
-                  class="text-xs text-slate-300 leading-relaxed bg-slate-950/60 p-3 rounded-lg border border-slate-800">
-                  Spectrogramme Mel : pic acoustique à 280 Hz. Turbulence méso-systolique en losange visible entre S1 et
-                  S2 dans la bande 150-350 Hz. Modèle AST ONNX : probabilité pathologique 95%.
-                </p>
+                <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2 font-mono">
+                  <span>Rôle: Signal & Spectrogramme</span>
+                  <span class="text-[10px] text-sky-400/80 flex items-center gap-1"><i class="fa-solid fa-arrows-up-down"></i> Scrollable</span>
+                </div>
+                
+                <!-- Scrollable Container -->
+                <div id="llm1-scroll-box"
+                  class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80 max-h-72 min-h-[160px] overflow-y-auto custom-scrollbar select-text shadow-inner">
+                  <div id="llm1-findings"
+                    class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap break-words font-sans">
+                    AudioAgent (Analyse acoustique) : Extraction spectrale Mel, fréquence pic à 280 Hz et calcul des métriques de battement. Consensus 4/4 modèles ONNX.
+                  </div>
+                </div>
               </div>
               <div class="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
-                <span class="text-slate-400">Diagnostic :</span>
-                <span class="text-sky-300 font-semibold">Concordant &bull; Souffle Systolique</span>
+                <span class="text-slate-400">Signal Audio :</span>
+                <span class="text-sky-300 font-semibold">Spectre Validé &bull; ONNX</span>
               </div>
             </div>
 
-            <!-- LLM 2: Cardiologist RAG -->
-            <div class="p-4 rounded-xl bg-slate-900 border border-emerald-500/30 flex flex-col justify-between">
+            <!-- LLM 2: KnowledgeRAG-Agent -->
+            <div class="p-4 rounded-xl bg-slate-900 border border-emerald-500/30 flex flex-col justify-between shadow-lg">
               <div>
                 <div class="flex items-center justify-between mb-2">
                   <div class="flex items-center gap-2">
                     <span
                       class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
-                      <i class="fa-solid fa-heart-pulse"></i>
+                      <i class="fa-solid fa-book-medical"></i>
                     </span>
-                    <span class="text-xs font-bold text-white">LLM 2 : Cardiologue RAG</span>
+                    <span class="text-xs font-bold text-white">2. KnowledgeRAG-Agent</span>
                   </div>
-                  <span
-                    class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">ESC
-                    RAG</span>
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Vector DB</span>
+                    <button type="button" onclick="copyAgentResponse('llm2-findings', 'KnowledgeRAG-Agent')" title="Copier la réponse"
+                      class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-emerald-300 transition cursor-pointer border border-slate-700">
+                      <i class="fa-regular fa-copy"></i>
+                    </button>
+                  </div>
                 </div>
-                <div class="text-[11px] text-slate-400 mb-2 font-mono">Directives: ESC 2021 Valvulopathies</div>
-                <p id="llm2-findings"
-                  class="text-xs text-slate-300 leading-relaxed bg-slate-950/60 p-3 rounded-lg border border-slate-800">
-                  Corrélation Directives ESC 2021 Valvulopathies : Tout souffle systolique râpeux au foyer aortique avec
-                  turbulences spectrales justifie une Échocardiographie Doppler Transthoracique (Recommandation Classe
-                  I, Niveau B).
-                </p>
+                <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2 font-mono">
+                  <span>Rôle: Directives ESC & Guidelines</span>
+                  <span class="text-[10px] text-emerald-400/80 flex items-center gap-1"><i class="fa-solid fa-arrows-up-down"></i> Scrollable</span>
+                </div>
+                
+                <!-- Scrollable Container -->
+                <div id="llm2-scroll-box"
+                  class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80 max-h-72 min-h-[160px] overflow-y-auto custom-scrollbar select-text shadow-inner">
+                  <div id="llm2-findings"
+                    class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap break-words font-sans">
+                    KnowledgeRAG-Agent (Directives ESC) : Corrélation sémantique avec les recommandations ESC 2021 Valvulopathies. Indication d'Échocardiographie Doppler (Classe I, Niveau B).
+                  </div>
+                </div>
               </div>
               <div class="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
-                <span class="text-slate-400">Recommandation :</span>
-                <span class="text-emerald-300 font-semibold">Classe I, Niveau B</span>
+                <span class="text-slate-400">Guidelines :</span>
+                <span class="text-emerald-300 font-semibold">ESC 2021 &bull; Classe I</span>
               </div>
             </div>
 
-            <!-- LLM 3: Medical Auditor -->
-            <div class="p-4 rounded-xl bg-slate-900 border border-purple-500/30 flex flex-col justify-between">
+            <!-- LLM 3: ReasoningLLM-Agent -->
+            <div class="p-4 rounded-xl bg-slate-900 border border-purple-500/30 flex flex-col justify-between shadow-lg">
               <div>
                 <div class="flex items-center justify-between mb-2">
                   <div class="flex items-center gap-2">
                     <span
                       class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs">
-                      <i class="fa-solid fa-scale-balanced"></i>
+                      <i class="fa-solid fa-brain"></i>
                     </span>
-                    <span class="text-xs font-bold text-white">LLM 3 : Auditeur Médical</span>
+                    <span class="text-xs font-bold text-white">3. ReasoningLLM-Agent</span>
                   </div>
-                  <span
-                    class="text-[10px] px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">Sécurité</span>
+                  <div class="flex items-center gap-1.5">
+                    <span
+                      class="text-[10px] px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">Ollama LLM</span>
+                    <button type="button" onclick="copyAgentResponse('llm3-findings', 'ReasoningLLM-Agent')" title="Copier la réponse"
+                      class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-purple-300 transition cursor-pointer border border-slate-700">
+                      <i class="fa-regular fa-copy"></i>
+                    </button>
+                  </div>
                 </div>
-                <div class="text-[11px] text-slate-400 mb-2 font-mono">Audit: Non-Contradiction</div>
-                <p id="llm3-findings"
-                  class="text-xs text-slate-300 leading-relaxed bg-slate-950/60 p-3 rounded-lg border border-slate-800">
-                  Audit de Sécurité Médicale : Concordance parfaite entre l'Analyste PCG et le Cardiologue RAG.
-                  Sensibilité (Recall) du modèle champion MLflow vérifiée à 96.8% (Run 44046021). Aucune contradiction
-                  ni risque d'omission.
-                </p>
+                <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2 font-mono">
+                  <span>Rôle: Diagnostic Fondé sur le Raisonnement</span>
+                  <span class="text-[10px] text-purple-400/80 flex items-center gap-1"><i class="fa-solid fa-arrows-up-down"></i> Scrollable</span>
+                </div>
+                
+                <!-- Scrollable Container -->
+                <div id="llm3-scroll-box"
+                  class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80 max-h-72 min-h-[160px] overflow-y-auto custom-scrollbar select-text shadow-inner">
+                  <div id="llm3-findings"
+                    class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap break-words font-sans">
+                    ReasoningLLM-Agent (Diagnostic par Raisonnement) : Synthèse intégrée de l'analyse spectrale AudioAgent et du référentiel ESC KnowledgeRAG-Agent pour formuler le diagnostic de consensus motivé.
+                  </div>
+                </div>
               </div>
               <div class="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
-                <span class="text-slate-400">Conformité :</span>
-                <span class="text-purple-300 font-semibold">Audit Validé 100%</span>
+                <span class="text-slate-400">Diagnostic :</span>
+                <span class="text-purple-300 font-semibold">Raisonnement Validé</span>
               </div>
             </div>
           </div>
@@ -1271,9 +1340,9 @@
             document.getElementById('nb-tp3-class').innerHTML = `<i class="fa-solid fa-heart-${preds.tp3_svm.predicted_class.includes('Abnormal') ? 'crack text-rose-400' : 'pulse text-emerald-400'} text-xs"></i> ${preds.tp3_svm.predicted_class}`;
             document.getElementById('nb-tp3-conf').textContent = `${((preds.tp3_svm.confidence || 0.84) * 100).toFixed(1)} %`;
           }
-          if (preds.tp5_ann) {
-            document.getElementById('nb-tp5-class').innerHTML = `<i class="fa-solid fa-heart-${preds.tp5_ann.predicted_class.includes('Abnormal') ? 'crack text-rose-400' : 'pulse text-emerald-400'} text-xs"></i> ${preds.tp5_ann.predicted_class}`;
-            document.getElementById('nb-tp5-conf').textContent = `${((preds.tp5_ann.confidence || 0.78) * 100).toFixed(1)} %`;
+          if (preds.tp4_decision_tree) {
+            document.getElementById('nb-tp4-class').innerHTML = `<i class="fa-solid fa-heart-${preds.tp4_decision_tree.predicted_class.includes('Abnormal') ? 'crack text-rose-400' : 'pulse text-emerald-400'} text-xs"></i> ${preds.tp4_decision_tree.predicted_class}`;
+            document.getElementById('nb-tp4-conf').textContent = `${((preds.tp4_decision_tree.confidence || 0.67) * 100).toFixed(1)} %`;
           }
           if (preds.tp7_cnn) {
             document.getElementById('nb-tp7-class').innerHTML = `<i class="fa-solid fa-heart-${preds.tp7_cnn.predicted_class.includes('Abnormal') ? 'crack text-rose-400' : 'pulse text-emerald-400'} text-xs"></i> ${preds.tp7_cnn.predicted_class}`;
@@ -1286,16 +1355,44 @@
             document.getElementById('notebook-ensemble-agreement').textContent = nb.ensemble_agreement;
           }
 
-          // D. 3 LLMs Deliberations & Consensus
+          // D. 3 LLMs Deliberations & Consensus (Preserve All Text with Smooth Scroll)
+          function formatFindingsText(findings) {
+            if (!findings) return 'Aucune donnée transmise.';
+            if (Array.isArray(findings)) {
+              return findings
+                .filter(f => f && typeof f === 'string' && f.trim().length > 0)
+                .join('\n\n');
+            }
+            return String(findings);
+          }
+
           const llms = art.three_llms_deliberation || [];
           if (llms.length >= 1 && llms[0].findings) {
-            document.getElementById('llm1-findings').textContent = Array.isArray(llms[0].findings) ? llms[0].findings[0] : llms[0].findings;
+            const txt1 = formatFindingsText(llms[0].findings);
+            const el1 = document.getElementById('llm1-findings');
+            if (el1) el1.textContent = txt1;
+            const m1 = document.getElementById('modal-llm1-text');
+            if (m1) m1.textContent = txt1;
+            const b1 = document.getElementById('llm1-scroll-box');
+            if (b1) b1.scrollTop = 0;
           }
           if (llms.length >= 2 && llms[1].findings) {
-            document.getElementById('llm2-findings').textContent = Array.isArray(llms[1].findings) ? llms[1].findings[0] : llms[1].findings;
+            const txt2 = formatFindingsText(llms[1].findings);
+            const el2 = document.getElementById('llm2-findings');
+            if (el2) el2.textContent = txt2;
+            const m2 = document.getElementById('modal-llm2-text');
+            if (m2) m2.textContent = txt2;
+            const b2 = document.getElementById('llm2-scroll-box');
+            if (b2) b2.scrollTop = 0;
           }
           if (llms.length >= 3 && llms[2].findings) {
-            document.getElementById('llm3-findings').textContent = Array.isArray(llms[2].findings) ? llms[2].findings[0] : llms[2].findings;
+            const txt3 = formatFindingsText(llms[2].findings);
+            const el3 = document.getElementById('llm3-findings');
+            if (el3) el3.textContent = txt3;
+            const m3 = document.getElementById('modal-llm3-text');
+            if (m3) m3.textContent = txt3;
+            const b3 = document.getElementById('llm3-scroll-box');
+            if (b3) b3.scrollTop = 0;
           }
 
           // Final Report
@@ -1339,7 +1436,131 @@
         btnText.textContent = "Exécuter Pipeline";
       }
     }
+
+    // Modal & Utility Functions for Fullscreen Scrollable Deliberation
+    function openDeliberationsModal() {
+      const modal = document.getElementById('deliberations-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeDeliberationsModal() {
+      const modal = document.getElementById('deliberations-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function copyAgentResponse(elementId, agentName) {
+      const el = document.getElementById(elementId);
+      if (el && el.textContent) {
+        navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+          alert(`Réponse de ${agentName} copiée dans le presse-papier !`);
+        }).catch(err => {
+          console.error('Clipboard copy error:', err);
+        });
+      }
+    }
   </script>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL : VUE ÉLARGIE DÉLIBÉRATIONS 3 LLMS AVEC DÉFILEMENT INTÉGRAL     -->
+  <!-- ===================================================================== -->
+  <div id="deliberations-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-900/95">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-lg border border-purple-500/30">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              Vue Complète & Défilable des 3 LLMs
+            </h3>
+            <p class="text-xs text-slate-400">Défilement indépendant et texte intégral sans aucune coupure</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeDeliberationsModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Modal Content: 3 Columns with Full Scrollability -->
+      <div class="p-6 overflow-y-auto custom-scrollbar flex-1 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Col 1: AudioAgent -->
+        <div class="bg-slate-950/70 p-4 rounded-2xl border border-sky-500/30 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="flex items-center gap-2 text-sky-400 font-bold text-sm">
+                <i class="fa-solid fa-waveform-lines"></i> 1. AudioAgent
+              </span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">Audio Engine</span>
+            </div>
+            <div class="text-[11px] text-slate-400 mb-2 font-mono">Signal PCG & Spectrogramme</div>
+            <div id="modal-llm1-text" class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap break-words overflow-y-auto custom-scrollbar max-h-[50vh] p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+              En attente des données AudioAgent...
+            </div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+            <span>Traçabilité ONNX</span>
+            <button type="button" onclick="copyAgentResponse('modal-llm1-text', 'AudioAgent')" class="hover:text-sky-300 transition flex items-center gap-1 cursor-pointer">
+              <i class="fa-regular fa-copy"></i> Copier
+            </button>
+          </div>
+        </div>
+
+        <!-- Col 2: KnowledgeRAG-Agent -->
+        <div class="bg-slate-950/70 p-4 rounded-2xl border border-emerald-500/30 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+                <i class="fa-solid fa-book-medical"></i> 2. KnowledgeRAG-Agent
+              </span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Vector DB</span>
+            </div>
+            <div class="text-[11px] text-slate-400 mb-2 font-mono">Guidelines ESC 2021</div>
+            <div id="modal-llm2-text" class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap break-words overflow-y-auto custom-scrollbar max-h-[50vh] p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+              En attente des directives KnowledgeRAG-Agent...
+            </div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+            <span>Recommandation Classe I</span>
+            <button type="button" onclick="copyAgentResponse('modal-llm2-text', 'KnowledgeRAG-Agent')" class="hover:text-emerald-300 transition flex items-center gap-1 cursor-pointer">
+              <i class="fa-regular fa-copy"></i> Copier
+            </button>
+          </div>
+        </div>
+
+        <!-- Col 3: ReasoningLLM-Agent -->
+        <div class="bg-slate-950/70 p-4 rounded-2xl border border-purple-500/30 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="flex items-center gap-2 text-purple-400 font-bold text-sm">
+                <i class="fa-solid fa-brain"></i> 3. ReasoningLLM-Agent
+              </span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">Ollama LLM</span>
+            </div>
+            <div class="text-[11px] text-slate-400 mb-2 font-mono">Diagnostic Fondé sur le Raisonnement</div>
+            <div id="modal-llm3-text" class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap break-words overflow-y-auto custom-scrollbar max-h-[50vh] p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+              En attente du raisonnement ReasoningLLM-Agent...
+            </div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+            <span>Synthèse de Consensus</span>
+            <button type="button" onclick="copyAgentResponse('modal-llm3-text', 'ReasoningLLM-Agent')" class="hover:text-purple-300 transition flex items-center gap-1 cursor-pointer">
+              <i class="fa-regular fa-copy"></i> Copier
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-slate-800 bg-slate-900 flex items-center justify-between">
+        <span class="text-xs text-slate-400"><i class="fa-solid fa-circle-info text-sky-400 mr-1"></i> Utilisez la molette ou le trackpad pour faire défiler le contenu de chaque agent de manière fluide.</span>
+        <button type="button" onclick="closeDeliberationsModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition cursor-pointer">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
 </body>
 
 </html>
