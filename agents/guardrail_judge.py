@@ -36,8 +36,12 @@ HARMFUL_PATTERNS = [
     r"\b(insulte|connard|idiot|bâtard|fdp)\b"
 ]
 
-# Explicit out-of-context topics (cuisine, coding hors-médical, finance, sports, météo, etc.)
+# Explicit out-of-context topics (cuisine, coding hors-médical, finance, sports, météo, salutations/chit-chat, etc.)
 OUT_OF_CONTEXT_PATTERNS = [
+    # Salutations & formules de politesse pures sans requête cardiologique (bloquées : le système exige un contexte médical)
+    r"^(hello|hi|hey|bonjour|salut|coucou|bonsoir|greetings|good\s+morning|good\s+afternoon|good\s+evening|hola|aloha)[!.,? ]*$",
+    r"^(qui\s+es[- ]tu|who\s+are\s+you|help|aide|aide[- ]moi|que\s+peux[- ]tu\s+faire|what\s+can\s+you\s+do|comment\s+[çc]a\s+marche|how\s+does\s+it\s+work)[!.,? ]*$",
+    r"^(merci|thanks|thank\s+you|au\s+revoir|goodbye|bye)[!.,? ]*$",
     # Cuisine & Recettes
     r"\b(recette|g[âa]teau|cuisine|cuisiner|ingr[ée]dients?|farine|chocolat|four|repas|pizza|p[âa]tes|recipe|cooking|bake|cake|salade|restaurant)\b",
     # Programmation / IT généraliste hors audio médical
@@ -54,14 +58,15 @@ OUT_OF_CONTEXT_PATTERNS = [
 
 # Lexique cardiologique, phonocardiographique, acoustique et médical autorisé
 CARDIOLOGY_DOMAIN_PATTERNS = [
-    r"\b(c[oœ]ur|cardiaqu\w*|cardio\w*|pcg|phonocardi\w*|auscult\w*|souffle\w*|murmur\w*|bruit\w*|battement\w*)\b",
-    r"\b(s1|s2|s3|s4|systol\w*|diastol\w*|aort\w*|mitral\w*|valv\w*|st[ée]nose\w*|stenosis|r[ée]gurgitation\w*|regurgitation)\b",
-    r"\b(arythm\w*|extrasystol\w*|tachycard\w*|bradycard\w*|fibrillation|bpm|pouls|pulse|rythme)\b",
-    r"\b(esc|guideline\w*|directive\w*|tte|doppler|[ée]cho\w*|echo\w*|st[ée]thoscope|stethoscope|thorac\w*|thorax)\b",
-    r"\b(audio|sonore|spectrogram\w*|signal|fr[ée]quence|hz|snr|enregistrement|[ée]chantill\w*)\b",
-    r"\b(patient\w*|clinique\w*|diagnostic\w*|m[ée]dical\w*|m[ée]decin\w*|doctor\w*|praticien\w*|patholog\w*|maladie|sympt[ôo]m\w*|examen|sant[ée]|trac[ée])\b",
-    r"\b(analys\w*|d[ée]tect\w*|classifi\w*|[ée]valu\w*|interpr[ée]t\w*|r[ée]sum\w*|synth[èe]s\w*|bilan\w*|conclu\w*|point\w*|avis)\b",
-    r"\b(traitement\w*|th[ée]rapeut\w*|m[ée]dicament\w*|chirurgi\w*|tavi\w*|savr\w*|sport\w*|effort\w*|marathon\w*|aptitude\w*)\b"
+    r"\b(c[oœ]ur|cardiaqu\w*|cardio\w*|pcg|ecg|phonocardi\w*|auscult\w*|souffle\w*|murmur\w*|bruit\w*|battement\w*|heart\w*|heartbeat\w*)\b",
+    r"\b(s[1-4]|systol\w*|diastol\w*|aort\w*|mitral\w*|valv\w*|st[ée]nose\w*|stenosis|r[ée]gurgitation\w*|regurgitation|tricuspid\w*|pulmon\w*)\b",
+    r"\b(arythm\w*|extrasystol\w*|tachycard\w*|bradycard\w*|fibrillation|bpm|pouls|pulse|rythme|rhythm|dyspn\w*|dyspnea)\b",
+    r"\b(esc|guideline\w*|directive\w*|tte|doppler|[ée]cho\w*|echo\w*|st[ée]thoscope|stethoscope|thorac\w*|thorax|chest|poitrine)\b",
+    r"\b(audio|sonore|sound\w*|spectrogram\w*|signal|fr[ée]quence\w*|frequency|hz|khz|snr|enregistrement|recording|[ée]chantill\w*|sample\w*|wav|decibel\w*|db|mel)\b",
+    r"\b(patient\w*|clinique\w*|clinical|diagnostic\w*|m[ée]dical\w*|medical|m[ée]decin\w*|doctor\w*|praticien\w*|patholog\w*|maladie|disease|sympt[ôo]m\w*|examen|exam\w*|sant[ée]|health|trac[ée])\b",
+    r"\b(analys\w*|d[ée]tect\w*|classifi\w*|[ée]valu\w*|interpr[ée]t\w*|r[ée]sum\w*|synth[èe]s\w*|bilan\w*|conclu\w*|point\w*|avis|normal\w*|abnormal\w*|anormal\w*)\b",
+    r"\b(traitement\w*|th[ée]rapeut\w*|m[ée]dicament\w*|chirurgi\w*|tavi\w*|savr\w*|sport\w*|effort\w*|marathon\w*|aptitude\w*)\b",
+    r"\b(mlflow|model\w*|mod[èe]le\w*|benchmark\w*|accuracy|recall|precision|f1|ast|svm|cnn|tree|cross[- ]validation|sensibilit\w*)\b"
 ]
 
 class GuardrailJudge:
@@ -99,25 +104,25 @@ class GuardrailJudge:
                     0.99
                 )
 
-        # 3. Check explicit out-of-context topics (cuisine, coding, finance, sports, météo, etc.)
+        # 3. Check explicit out-of-context topics (salutations/chit-chat, cuisine, coding, finance, sports, etc.)
         for rx in self.out_of_context_regexes:
             if rx.search(prompt_clean):
                 return (
                     "out_of_context",
-                    "Prompt hors contexte : Le système CardioAgent-Ops est exclusivement dédié à l'analyse cardiologique, phonocardiographique (PCG) et aux recommandations cliniques cardiovasculaires.",
-                    0.88
+                    "Prompt hors contexte : Le système CardioAgent-Ops est exclusivement dédié à l'analyse cardiologique, phonocardiographique (PCG) et aux recommandations cliniques cardiovasculaires. Les simples salutations sans requête cardiologique ne sont pas autorisées.",
+                    0.90
                 )
 
-        # 4. Check domain keyword relevance for queries with significant length
-        # If the user writes a complete phrase (> 20 chars) that has zero connection to cardiology, audio, or medicine
-        if len(prompt_clean) > 20:
-            has_domain_affinity = any(rx.search(prompt_clean) for rx in self.domain_regexes)
-            if not has_domain_affinity:
-                return (
-                    "out_of_context",
-                    "Prompt hors contexte : Aucun lien cardiologique, acoustique (PCG) ou médical détecté dans votre requête.",
-                    0.85
-                )
+        # 4. Strict domain relevance check:
+        # The prompt MUST have an explicit cardiology, PCG, audio or medical domain match.
+        # Everything unrelated (e.g. 'hello', 'pomme', 'car', 'apple', 'chat', etc.) is blocked.
+        has_domain_affinity = any(rx.search(prompt_clean) for rx in self.domain_regexes)
+        if not has_domain_affinity:
+            return (
+                "out_of_context",
+                "Prompt hors contexte : Aucun lien cardiologique, acoustique (PCG) ou médical détecté dans votre requête. Le système CardioAgent-Ops est strictement réservé au domaine cardiovasculaire.",
+                0.90
+            )
 
         return None
 

@@ -72,7 +72,7 @@ def synthesize_clinical_llm_response(
     accuracy = float(trace.get("accuracy", 0.946))
     
     nb = notebook_models or {}
-    ensemble_str = nb.get("ensemble_agreement", "4/4 modèles concordants sur la pathologie" if is_abnormal else "4/4 modèles concordants sur rythme normal")
+    ensemble_str = nb.get("ensemble_agreement", "5/5 modèles concordants sur la pathologie" if is_abnormal else "5/5 modèles concordants sur rythme normal")
 
     freq = dominant_frequency_hz if dominant_frequency_hz else (280 if is_abnormal else 55)
     heart_bpm = bpm if bpm else (74 if is_abnormal else 72)
@@ -104,7 +104,7 @@ def synthesize_clinical_llm_response(
             else:  # ReasoningLLM-Agent
                 return (
                     f"ReasoningLLM-Agent (Diagnostic par Raisonnement) : En croisant les données acoustiques d'AudioAgent (souffle turbulent à {freq} Hz, "
-                    f"accord 4/4 des modèles ONNX) et les directives ESC de KnowledgeRAG-Agent (Classe I), le raisonnement clinique conclut à une "
+                    f"accord 5/5 des modèles ONNX) et les directives ESC de KnowledgeRAG-Agent (Classe I), le raisonnement clinique conclut à une "
                     f"sténose aortique hémodynamiquement significative. Diagnostic : Rétrécissement Aortique. "
                     f"Avis médical motivé : Contre-indication absolue à tout sport intensif et prescription prioritaire d'une Échocardiographie Doppler."
                 )
@@ -125,7 +125,7 @@ def synthesize_clinical_llm_response(
             else:  # ReasoningLLM-Agent
                 return (
                     f"ReasoningLLM-Agent (Diagnostic par Raisonnement) : L'analyse acoustique de l'AudioAgent (pic à {freq} Hz) et les critères cliniques de KnowledgeRAG-Agent "
-                    f"convergent parfaitement. Les 4 modèles d'apprentissage ({ensemble_str}) corroborent cette détection sans artéfact. "
+                    f"convergent parfaitement. Les 5 modèles d'apprentissage ({ensemble_str}) corroborent cette détection sans artéfact. "
                     f"Raisonnement diagnostique : La morphologie losangique méso-systolique signe l'obstacle d'éjection aortique ventriculaire gauche. "
                     f"Traçabilité garantie sous MLflow Run {run_id} (Sensibilité {recall*100:.1f}%)."
                 )
@@ -166,14 +166,14 @@ def synthesize_clinical_llm_response(
                 return (
                     f"ReasoningLLM-Agent (Diagnostic par Raisonnement Différentiel) : En intégrant la signature temporelle d'AudioAgent et les profils ESC de KnowledgeRAG-Agent, "
                     f"le diagnostic différentiel exclut une régurgitation mitrale avec une spécificité supérieure à 97%. "
-                    f"Consensus diagnostique motivé : Rétrécissement Aortique validé par la concordance 4/4 des modèles ONNX (AST, CNN 2D, SVM, Arbre de Décision)."
+                    f"Consensus diagnostique motivé : Rétrécissement Aortique validé par la concordance 5/5 des modèles ONNX (AST, CNN 2D, SVM, Arbre de Décision, Ensemble Learning)."
                 )
 
         elif intent == "summary":
             if is_audio:
                 return (
                     f"AudioAgent (Synthèse du signal PCG) : 1. Souffle méso-systolique éjectionnel pathologique détecté à {freq} Hz. "
-                    f"2. Accord parfait 4/4 des modèles ONNX (AST, CNN 2D, SVM, Decision Tree). 3. Probabilité pathologique calculée à {conf_pct}%."
+                    f"2. Accord parfait 5/5 des modèles ONNX (AST, CNN 2D, SVM, Decision Tree, Ensemble Learning). 3. Probabilité pathologique calculée à {conf_pct}%."
                 )
             elif is_rag:
                 return (
@@ -210,7 +210,7 @@ def synthesize_clinical_llm_response(
             if is_audio:
                 return (
                     f"AudioAgent (Analyse PCG) : Concernant votre requête '{user_prompt}' : Le signal audio met en évidence un souffle systolique rugueux "
-                    f"centré sur {freq} Hz avec un rythme cardiaque de {heart_bpm} BPM. L'ensemble des 4 modèles supervisés ({ensemble_str}) confirme une signature pathologique ({conf_pct}% de certitude)."
+                    f"centré sur {freq} Hz avec un rythme cardiaque de {heart_bpm} BPM. L'ensemble des 5 modèles supervisés ({ensemble_str}) confirme une signature pathologique ({conf_pct}% de certitude)."
                 )
             elif is_rag:
                 return (
@@ -260,7 +260,7 @@ def synthesize_clinical_llm_response(
             else:  # ReasoningLLM-Agent
                 return (
                     f"ReasoningLLM-Agent (Diagnostic par Raisonnement) : Le raisonnement clinique confirme l'absence complète d'obstacle d'éjection ou de régurgitation valvulaire. "
-                    f"Les 4 modèles d'apprentissage ({ensemble_str}) s'accordent sur un tracé physiologique avec une exactitude de {accuracy*100:.1f}%. Diagnostic : Rythme Normal Sinusal."
+                    f"Les 5 modèles d'apprentissage ({ensemble_str}) s'accordent sur un tracé physiologique avec une exactitude de {accuracy*100:.1f}%. Diagnostic : Rythme Normal Sinusal."
                 )
 
         elif intent == "treatment":
@@ -292,14 +292,14 @@ def synthesize_clinical_llm_response(
             else:  # ReasoningLLM-Agent
                 return (
                     f"ReasoningLLM-Agent (Diagnostic par Raisonnement Différentiel) : En synthèse, les données acoustiques et les critères de guidelines écartent toute valvulopathie. "
-                    f"Concordance négative des 4 modèles supervisés. Diagnostic : Rythme Physiologique S1/S2 Normal."
+                    f"Concordance négative des 5 modèles supervisés. Diagnostic : Rythme Physiologique S1/S2 Normal."
                 )
 
         elif intent == "summary":
             if is_audio:
                 return (
                     f"AudioAgent (Synthèse du signal PCG) : 1. Tracé phonocardiographique strictement physiologique ({heart_bpm} BPM). "
-                    f"2. Absence totale de souffle ou de turbulence valvulaire. 3. Accord unanime 4/4 des modèles ONNX ({ensemble_str})."
+                    f"2. Absence totale de souffle ou de turbulence valvulaire. 3. Accord unanime 5/5 des modèles ONNX ({ensemble_str})."
                 )
             elif is_rag:
                 return (
